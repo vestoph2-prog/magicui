@@ -1,0 +1,56 @@
+# Список групп. Публикация идёт ТОЛЬКО в группы из этого списка.
+# platform: telegram | max
+# url: ссылка на группу (t.me/..., или ссылка из Max). Аккаунт должен уже состоять в группе.
+#      Для группы с темами (форум) — ссылка на нужную тему, например https://t.me/group/123
+# maxPostsPerDay / minHoursBetweenPosts — правила конкретной группы (иначе берутся defaults)
+# enabled: false — временно выключить группу
+groups:
+  - id: tg-unyugan
+    platform: telegram
+    town: Унъюган
+    url: ""            # TODO: ссылка от пользователя
+    maxPostsPerDay: 1  # в группе строгое правило: не более 1 объявления в сутки
+    minHoursBetweenPosts: 12  # не чаще, плюс лимит 1 в календарные сутки
+    enabled: true
+
+  - id: tg-nyagan
+    platform: telegram
+    town: Нягань
+    url: ""
+    enabled: true
+
+  - id: tg-oktyabrskoe
+    platform: telegram
+    town: Октябрьское
+    url: ""
+    enabled: true
+
+  - id: tg-peregrebnoe
+    platform: telegram
+    town: Перегребное
+    url: ""
+    enabled: true
+
+  - id: max-unyugan
+    platform: max
+    town: Унъюган
+    url: ""
+    enabled: true
+
+  - id: max-nyagan
+    platform: max
+    town: Нягань
+    url: ""
+    enabled: true
+
+  - id: max-oktyabrskoe
+    platform: max
+    town: Октябрьское
+    url: ""
+    enabled: true
+
+  - id: max-peregrebnoe
+    platform: max
+    town: Перегребное
+    url: ""
+    enabled: true
