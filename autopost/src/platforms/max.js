@@ -24,9 +24,16 @@ const MESSAGES = ['[data-index] [class*="message"]', '[class*="message"][class*=
 
 export const toWebUrl = (url) => (url.startsWith("http") ? url : `https://${url}`);
 
+// Облачный пароль (двухэтапная проверка) после сканирования QR.
+export const needsPassword = async (page) =>
+  page.locator('input[type="password"]').first().isVisible().catch(() => false);
+
 export const isLoggedIn = async (page) => {
   const body = await page.innerText("body").catch(() => "");
-  return !/via QR code|по QR-коду|Sign in|Войти/i.test(body);
+  if (body.trim().length < 20 || /via QR code|по QR-коду|Sign in|Войти|парол|password/i.test(body)) {
+    return false;
+  }
+  return !(await needsPassword(page)) && (await page.locator("input, [contenteditable]").count()) > 0;
 };
 
 export const loginScreenLocator = (page) => page.locator("canvas, svg, img").first();

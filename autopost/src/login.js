@@ -1,6 +1,7 @@
 // Вход в аккаунт по QR-коду. Скриншот QR обновляется в secrets/qr-<платформа>.png,
 // его нужно отсканировать телефоном: Telegram → Настройки → Устройства → Подключить
 // устройство; Max → Настройки → Устройства (или сканер QR в приложении).
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { openProfile, sleep } from "./browser.js";
 import { SECRETS_DIR } from "./paths.js";
@@ -25,7 +26,18 @@ while (Date.now() < deadline) {
     break;
   }
   if (await platform.needsPassword?.(page)) {
-    process.stdout.write("Нужен облачный пароль (двухэтапная аутентификация). Жду ввода.\n");
+    // Пароль передаётся одноразовым файлом в secrets/, вводится и сразу удаляется.
+    const pwFile = join(SECRETS_DIR, `password-${name}.txt`);
+    if (existsSync(pwFile)) {
+      const pw = readFileSync(pwFile, "utf8").trim();
+      rmSync(pwFile);
+      await page.locator('input[type="password"]').first().fill(pw);
+      await page.keyboard.press("Enter");
+      process.stdout.write("Пароль введён, проверяю вход.\n");
+      await sleep(6000);
+      continue;
+    }
+    process.stdout.write("Нужен облачный пароль. Жду файл с паролем.\n");
   }
   await page.screenshot({ path: qrFile });
   process.stdout.write(`QR обновлён: ${qrFile}\n`);
