@@ -18,7 +18,7 @@ const { context, page } = await openProfile(name);
 await page.goto(platform.HOME, { waitUntil: "domcontentloaded" });
 await sleep(8000);
 const qrFile = join(SECRETS_DIR, `qr-${name}.png`);
-const deadline = Date.now() + 10 * 60_000;
+const deadline = Date.now() + Number(process.env.AUTOPOST_LOGIN_MINUTES ?? 10) * 60_000;
 let ok = false;
 while (Date.now() < deadline) {
   if (await platform.isLoggedIn(page)) {
