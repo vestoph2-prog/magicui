@@ -24,6 +24,9 @@ while (Date.now() < deadline) {
     ok = true;
     break;
   }
+  if (await platform.needsPassword?.(page)) {
+    process.stdout.write("Нужен облачный пароль (двухэтапная аутентификация). Жду ввода.\n");
+  }
   await page.screenshot({ path: qrFile });
   process.stdout.write(`QR обновлён: ${qrFile}\n`);
   await sleep(5000);

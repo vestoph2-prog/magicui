@@ -25,8 +25,14 @@ export const toWebUrl = (url) => {
   return `${HOME}#?tgaddr=${encodeURIComponent(tg)}`;
 };
 
+// Элементы списка чатов есть в DOM и на странице входа, поэтому смотрим на видимость.
 export const isLoggedIn = async (page) =>
-  (await page.locator("#column-left .chatlist, .chatlist-container").count()) > 0;
+  !(await page.locator("#auth-pages").isVisible().catch(() => false)) &&
+  (await page.locator("#column-left").isVisible().catch(() => false));
+
+// Если у аккаунта включён облачный пароль, после QR веб-версия просит его ввести.
+export const needsPassword = async (page) =>
+  page.locator('input[type="password"]').first().isVisible().catch(() => false);
 
 export const loginScreenLocator = (page) => page.locator("canvas, .qr-container").first();
 
